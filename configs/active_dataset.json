@@ -1,0 +1,57 @@
+{
+  "active_run_dir": "outputs/stage2a3_final_splits/run_001",
+  "active_split_version": "v2.1",
+  "dataset_name": "SynWTS",
+  "expected_counts": {
+    "CALIBRATION": 23,
+    "DEVELOPMENT": 24,
+    "FIT": 120,
+    "LOCKED_VALIDATION": 82,
+    "annotations": 2409,
+    "extracted_frames": 32232,
+    "extracted_windows": 4029,
+    "scenarios": 249,
+    "videos": 846,
+    "vqa_pairs": 11733
+  },
+  "paths": {
+    "annotation_overrides": "configs/annotation_overrides_v1.json",
+    "asset_assignment_links": "outputs/stage2a3_final_splits/run_001/splits/asset_assignment_links.csv",
+    "calibration_manifest": "outputs/stage2a3_final_splits/run_001/splits/calibration.csv",
+    "development_manifest": "outputs/stage2a3_final_splits/run_001/splits/development.csv",
+    "fit_manifest": "outputs/stage2a3_final_splits/run_001/splits/fit.csv",
+    "frame_manifest": "outputs/stage1b/run_001/manifests/frame_manifest.csv",
+    "frame_pack_dir": "outputs/stage1b/run_001",
+    "grouping_policy": "configs/split_policy_v2_1.json",
+    "locked_validation_manifest": "outputs/stage2a3_final_splits/run_001/splits/locked_validation.csv",
+    "quarantine_manifest": "outputs/stage1b/run_001/manifests/quarantine.csv",
+    "raw_dataset_root": "data/synwts/data",
+    "scenario_assignments": "outputs/stage2a3_final_splits/run_001/splits/scenario_assignments_v2_1.csv",
+    "source_index_dir": "outputs/stage1a/run_002",
+    "validation_reporting_masks": "outputs/stage2a3_final_splits/run_001/evidence/validation_reporting_masks.csv",
+    "window_assignments": "outputs/stage2a3_final_splits/run_001/splits/window_assignments_v2_1.csv",
+    "window_manifest": "outputs/stage1b/run_001/manifests/window_manifest.csv"
+  },
+  "quarantine_summary": {
+    "insufficient_frames": 62,
+    "invalid_starts_after_video_end": 6,
+    "partial_end": 108
+  },
+  "seed": 42,
+  "sha256": {
+    "annotation_overrides": "4c7105da29aaddb27e7aaa040667313b169b7b30298d2e8c707a3690bbb814a6",
+    "asset_assignment_links": "6e470f9b72eb147c9e92c3675990bba54fc30d1623fd65a2d9bdc628be1cb64b",
+    "calibration_manifest": "38cfe594986c8311dbc8623fd0ace2fb5001aee8951c2b0ef1cf8469d6a572a8",
+    "development_manifest": "54e10cb3df2e5a0f888fddbbbb4817d17b730884c5423db4615cd50e46f2d94f",
+    "fit_manifest": "5cb37a0b79f1b862dd3c823bb58bc89b5e675a9f145892ebb2f6db18b585ca97",
+    "frame_manifest": "1c36dd552c4ca9fb36dd59c64e3e1742c067b4e69374777b60fe01fa81c1ca57",
+    "grouping_policy": "6a0bf1ecf7e8904685b68bae456e2fed95ed0637186954cc94b984a3e0b70544",
+    "locked_validation_manifest": "e462a9aed3de187dfa18bc07be5aa357e2e6080d745b006c46e28844095a6da4",
+    "quarantine_manifest": "d58882b8d9c0a274657d9b5372516c7b8185259b5158c98ebf4ef1d13e068f0d",
+    "scenario_assignments": "cc78dbaf8f5f806437c852a379f78c09bdffec399038ad016b925574987344f9",
+    "validation_reporting_masks": "ead19c94a5c05cadbb69c651e51f7f381e3449d4de99025722fde395711be71f",
+    "window_assignments": "a640a66c7ae2365c045f7ebf54121a3c45b65c7e569237c3cc151ad43e2a17a4",
+    "window_manifest": "d72c8549f507bd397ecb58171f28c62ace632c826d7e24faae73f371349a404f"
+  },
+  "source_index_version": "v1"
+}

@@ -1,0 +1,51 @@
+{
+  "policy_version": "v2.1",
+  "seed": 42,
+  "description": "Final conservative group-aware SynWTS research splits v2.1. Preserves all v2 hard independence rules and normal-session placements (46/10/14) while redistributing the 10 repeated (two-scenario) staged families to an 8/1/1 FIT/DEVELOPMENT/CALIBRATION target for better partition representativeness.",
+  "normal_prefix_placement": {
+    "FIT": [
+      "20231013_105827_normal",
+      "20231013_112853_normal",
+      "20231013_114328_normal"
+    ],
+    "DEVELOPMENT": [
+      "20231013_101813_normal",
+      "20231013_104036_normal"
+    ],
+    "CALIBRATION": [
+      "20231013_101824_normal",
+      "20231013_101845_normal"
+    ]
+  },
+  "targets": {
+    "FIT": { "staged": 74, "normal_trimmed": 46, "total": 120 },
+    "DEVELOPMENT": { "staged": 14, "normal_trimmed": 10, "total": 24 },
+    "CALIBRATION": { "staged": 9, "normal_trimmed": 14, "total": 23 }
+  },
+  "repeated_staged_family_targets": {
+    "FIT": 8,
+    "DEVELOPMENT": 1,
+    "CALIBRATION": 1
+  },
+  "mandatory_regression_pairs": [
+    [
+      "train/20230929_46_SN38_T1",
+      "train/20230929_46_SN38_T2"
+    ]
+  ],
+  "visual_similarity_gates": {
+    "cosine_sim_min": 0.992,
+    "max_dhash_hamming": 6,
+    "max_phash_hamming": 6,
+    "ssim_confirm_min": 0.92,
+    "strong_sequence_min_frames": 4
+  },
+  "constraints": {
+    "min_normal_prefixes_fit": 3,
+    "exact_normal_prefixes_dev": 2,
+    "exact_normal_prefixes_cal": 2,
+    "dev_min_distinct_nonoverlapping_windows_per_scenario": 2,
+    "required_dev_views": ["overhead_view", "vehicle_view"],
+    "required_dev_staged_phases": ["0", "1", "2", "3", "4"]
+  }
+}

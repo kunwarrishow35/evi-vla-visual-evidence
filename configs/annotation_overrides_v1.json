@@ -1,0 +1,48 @@
+{
+  "override_version": "v1",
+  "project": "EVI-VLA-Visual-Evidence",
+  "stage": "2A",
+  "status_policy": "VISUALLY_SUPPORTED_ALIAS",
+  "notes": "Logical project-level mappings only. Raw annotation files and Stage 1A immutable index are NOT modified, moved, or renamed.",
+  "overrides": [
+    {
+      "override_id": "ovr_001_ped_vehile_view_typo",
+      "original_rel_path": "annotations/bbox_annotated/pedestrian/train/normal_trimmed/20231013_114328_normal_192.168.0.28_2_event_2/overhead_view/20231013_114328_normal_192.168.0.28_2_event_2_vehile_view_bbox.json",
+      "annotation_family": "bbox_pedestrian",
+      "scenario_key": "train/normal_trimmed/20231013_114328_normal_192.168.0.28_2_event_2",
+      "original_source_association": "AMBIGUOUS (placed inside overhead_view/ with misspelled filename 'vehile_view_bbox.json')",
+      "corrected_target_video_key": "vid::train/normal_trimmed/20231013_114328_normal_192.168.0.28_2_event_2/vehicle_view/vehicle_view",
+      "corrected_view_type": "vehicle_view",
+      "corrected_camera_id": "vehicle_view",
+      "original_sha256": "8c5909cd0ae8173b4862240cc745fa9d6e9fd1a2079d49c1de06bdefb6eb18cc",
+      "status": "VISUALLY_SUPPORTED_ALIAS",
+      "overlay_evidence": [
+        "outputs/stage1b/run_001/diagnostics/bbox_overlays/ambiguous_vehile_view_on_overhead_cam_f0000.jpg",
+        "outputs/stage1b/run_001/diagnostics/bbox_overlays/ambiguous_vehile_view_on_vehicle_cam_f0000.jpg",
+        "outputs/stage1b/run_001/diagnostics/bbox_overlays/ambiguous_vehile_view_on_vehicle_cam_f0012.jpg"
+      ],
+      "reason": "Pedestrian boxes fall on empty road in overhead camera but align tightly with the black-clothed standing pedestrian in vehicle_view (n=27, image_id=0..26, sample [418,228,120,380]). Distinct SHA-256 from sibling overhead bbox.",
+      "review_method": "AI-assisted visual inspection",
+      "human_signoff": "not_recorded"
+    },
+    {
+      "override_id": "ovr_002_veh_vehile_view_typo",
+      "original_rel_path": "annotations/bbox_annotated/vehicle/train/normal_trimmed/20231013_114328_normal_192.168.0.28_2_event_2/overhead_view/20231013_114328_normal_192.168.0.28_2_event_2_vehile_view_bbox.json",
+      "annotation_family": "bbox_vehicle",
+      "scenario_key": "train/normal_trimmed/20231013_114328_normal_192.168.0.28_2_event_2",
+      "original_source_association": "AMBIGUOUS (placed inside overhead_view/ with misspelled filename 'vehile_view_bbox.json')",
+      "corrected_target_video_key": "vid::train/normal_trimmed/20231013_114328_normal_192.168.0.28_2_event_2/vehicle_view/vehicle_view",
+      "corrected_view_type": "vehicle_view",
+      "corrected_camera_id": "vehicle_view",
+      "original_sha256": "d42d5f4ea0e3e5ec34b03120658a7e21227827f1a63b4de431e27ace6966ffc6",
+      "status": "VISUALLY_SUPPORTED_ALIAS",
+      "overlay_evidence": [
+        "outputs/stage1b/run_001/diagnostics/bbox_overlays/ambiguous_vehile_view_on_overhead_cam_f0000.jpg",
+        "outputs/stage1b/run_001/diagnostics/bbox_overlays/ambiguous_vehile_view_on_vehicle_cam_f0000.jpg"
+      ],
+      "reason": "Vehicle boxes fall on empty foreground asphalt in overhead camera but align with the visible ego vehicle hood edge in vehicle_view (n=139 matching vehicle_view nb_frames=139, sample [222,1047,1501,32]). Distinct SHA-256 from sibling overhead bbox.",
+      "review_method": "AI-assisted visual inspection",
+      "human_signoff": "not_recorded"
+    }
+  ]
+}

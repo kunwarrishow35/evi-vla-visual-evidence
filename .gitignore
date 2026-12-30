@@ -1,0 +1,49 @@
+# Data & outputs
+/data/
+/outputs/
+/checkpoints/
+/weights/
+/runs/
+/artifacts/
+
+# Local reference documents & tools
+/EVI_VLA_SynWTS_Roadmap.pdf
+/tools/reference/
+
+# Virtual environments
+/.venv/
+/venv/
+
+# Python caches
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# Environment files
+.env
+.env.*
+
+# Model weights & binaries
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.onnx
+
+# Media & archives
+*.mp4
+*.avi
+*.mov
+*.mkv
+*.zip
+*.tar
+*.tar.gz
+*.7z
+
+# Logs & misc caches
+*.log
+.cache/
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store

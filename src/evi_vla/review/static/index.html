@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>EVI-VLA Blind Single-Camera Review</title>
+<style>
+  body { font-family: system-ui, -apple-system, sans-serif; margin: 0; background: #14161a; color: #e8eaed; }
+  header { display: flex; justify-content: space-between; align-items: center; padding: 12px 20px; background: #1d2026; border-bottom: 1px solid #2f3540; }
+  .claim { padding: 10px 20px; background: #232a36; border-bottom: 1px solid #2f3540; font-size: 14px; }
+  main { display: grid; grid-template-columns: 1fr 390px; gap: 16px; padding: 16px 20px; }
+  .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .tile { position: relative; border: 2px solid #2f3540; border-radius: 6px; overflow: hidden; cursor: pointer; background: #000; }
+  .tile.active { border-color: #4dabf7; }
+  .tile.evidence { box-shadow: inset 0 0 0 3px #ffd43b; }
+  .tile img { width: 100%; display: block; }
+  .tile .badge { position: absolute; top: 4px; left: 4px; background: rgba(0,0,0,0.75); padding: 2px 6px; font-size: 11px; border-radius: 3px; }
+  .player { background: #0b0c0e; border: 1px solid #2f3540; border-radius: 6px; padding: 8px; text-align: center; margin-bottom: 12px; }
+  .player img { max-width: 100%; height: auto; border-radius: 4px; }
+  .controls { display: flex; gap: 8px; align-items: center; justify-content: center; margin-top: 8px; flex-wrap: wrap; }
+  button { background: #2c3440; color: #fff; border: 1px solid #444f60; padding: 6px 12px; border-radius: 4px; cursor: pointer; font-size: 13px; }
+  button:hover { background: #3b4657; }
+  button.primary { background: #1c7ed6; border-color: #1971c2; }
+  button.warn { background: #b45309; border-color: #92400e; }
+  .panel { background: #1d2026; border: 1px solid #2f3540; border-radius: 6px; padding: 14px; }
+  .row { margin-bottom: 10px; }
+  label { display: block; font-size: 12px; color: #aab2bf; margin-bottom: 3px; }
+  select, textarea { width: 100%; background: #121418; color: #e8eaed; border: 1px solid #39414f; border-radius: 4px; padding: 6px; box-sizing: border-box; font-size: 13px; }
+  textarea { min-height: 70px; resize: vertical; }
+  .ev-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+  .ev-grid label { display: flex; align-items: center; gap: 4px; background: #121418; padding: 4px 6px; border-radius: 4px; color: #e8eaed; cursor: pointer; }
+  .msg { font-size: 12px; margin-top: 8px; min-height: 18px; }
+  .err { color: #ff8787; }
+  .ok { color: #8ce99a; }
+  .pill { padding: 2px 8px; border-radius: 10px; font-size: 11px; background: #333c4a; }
+</style>
+</head>
+<body>
+<header>
+  <div><strong id="title">Blind Review</strong> &nbsp;<span class="pill" id="casePill">-</span> &nbsp;<span class="pill" id="statusPill">-</span></div>
+  <div id="progress">0 / 0</div>
+</header>
+<div class="claim"><strong>Claim:</strong> <span id="claimText"></span></div>
+<main>
+  <section>
+    <div class="player">
+      <img id="mainImg" alt="Selected frame">
+      <div class="controls">
+        <button id="prevFrame">Prev Frame</button>
+        <button id="playBtn">Play</button>
+        <button id="nextFrame">Next Frame</button>
+        <span id="frameInfo" style="font-size:12px;color:#cbd5e1;">Frame 1/8 (+0.00s)</span>
+        <button id="prevCase">Prev Case</button>
+        <button id="nextCase">Next Case</button>
+      </div>
+    </div>
+    <div class="grid" id="grid"></div>
+  </section>
+  <aside class="panel">
+    <div id="evFields"></div>
+    <div class="row">
+      <label for="stance">Stance</label>
+      <select id="stance">
+        <option value="">-- select --</option>
+        <option value="supports">supports</option>
+        <option value="contradicts">contradicts</option>
+        <option value="not_visible">not_visible</option>
+      </select>
+    </div>
+    <div class="row">
+      <label for="incident_type">Incident Type</label>
+      <select id="incident_type">
+        <option value="">-- select --</option>
+        <option value="collision">collision</option>
+        <option value="near_miss">near_miss</option>
+        <option value="pedestrian_vehicle_conflict">pedestrian_vehicle_conflict</option>
+        <option value="no_incident">no_incident</option>
+        <option value="unknown">unknown (proposed extension)</option>
+      </select>
+    </div>
+    <div class="row">
+      <label>Supporting Evidence Frames (1-8)</label>
+      <div class="ev-grid" id="evBoxes"></div>
+    </div>
+    <div class="row">
+      <label for="reason">Observation / Reason</label>
+      <textarea id="reason" placeholder="Describe only what is visible in these 8 frames."></textarea>
+    </div>
+    <div class="row">
+      <label for="review_status">Action Status</label>
+      <select id="review_status">
+        <option value="submitted">submitted (final)</option>
+        <option value="needs_adjudication">needs_adjudication</option>
+        <option value="unresolved">unresolved</option>
+      </select>
+    </div>
+    <div class="controls" style="justify-content:flex-start;">
+      <button id="saveBtn">Save Draft</button>
+      <button id="submitBtn" class="primary">Submit Snapshot</button>
+    </div>
+    <div class="msg" id="msg"></div>
+  </aside>
+</main>
+<script>
+const EV_FIELDS = [
+  ["ped_visible", "Pedestrian visible"],
+  ["vehicle_or_ego_context", "Vehicle or ego context"],
+  ["interaction_visible", "Interaction visible"],
+  ["closing", "Closing motion"],
+  ["avoidance", "Avoidance action"],
+  ["visible_contact", "Visible contact"],
+  ["visible_clearance", "Visible clearance"]
+];
+const EV_OPTS = ["", "yes", "no", "unclear", "NA"];
+let meta = null, idx = 0, slot = 0, playTimer = null;
+
+function initForm() {
+  const host = document.getElementById("evFields");
+  EV_FIELDS.forEach(([id, label]) => {
+    const div = document.createElement("div");
+    div.className = "row";
+    div.innerHTML = `<label for="${id}">${label}</label><select id="${id}">${EV_OPTS.map(o => `<option value="${o}">${o || "-- select --"}</option>`).join("")}</select>`;
+    host.appendChild(div);
+  });
+  const boxes = document.getElementById("evBoxes");
+  for (let i = 1; i <= 8; i++) {
+    const lbl = document.createElement("label");
+    lbl.innerHTML = `<input type="checkbox" value="${i}" class="ev-cb"> F${i}`;
+    lbl.addEventListener("change", renderGridHighlights);
+    boxes.appendChild(lbl);
+  }
+}
+
+function getFormRecord() {
+  const c = meta.cases[idx];
+  const rec = {
+    case_id: c.case_id,
+    reviewer: meta.reviewer,
+    rubric_version: meta.rubric_version,
+    review_status: document.getElementById("review_status").value || "draft",
+    stance: document.getElementById("stance").value,
+    incident_type: document.getElementById("incident_type").value,
+    reason: document.getElementById("reason").value,
+    evidence_frames: Array.from(document.querySelectorAll(".ev-cb:checked")).map(x => parseInt(x.value, 10))
+  };
+  EV_FIELDS.forEach(([id]) => { rec[id] = document.getElementById(id).value; });
+  return rec;
+}
+
+function applyRecord(rec) {
+  EV_FIELDS.forEach(([id]) => { document.getElementById(id).value = rec[id] || ""; });
+  document.getElementById("stance").value = rec.stance || "";
+  document.getElementById("incident_type").value = rec.incident_type || "";
+  document.getElementById("reason").value = rec.reason || "";
+  document.getElementById("review_status").value = (rec.review_status && rec.review_status !== "draft") ? rec.review_status : "submitted";
+  const evSet = new Set(rec.evidence_frames || []);
+  document.querySelectorAll(".ev-cb").forEach(cb => { cb.checked = evSet.has(parseInt(cb.value, 10)); });
+  document.getElementById("statusPill").textContent = rec.review_status || "not_started";
+  renderGridHighlights();
+}
+
+function renderGridHighlights() {
+  const evSet = new Set(Array.from(document.querySelectorAll(".ev-cb:checked")).map(x => parseInt(x.value, 10)));
+  document.querySelectorAll(".tile").forEach((el, i) => {
+    el.classList.toggle("active", i === slot);
+    el.classList.toggle("evidence", evSet.has(i + 1));
+  });
+}
+
+function showFrame(s) {
+  const c = meta.cases[idx];
+  slot = ((s % 8) + 8) % 8;
+  document.getElementById("mainImg").src = c.frame_urls[slot];
+  document.getElementById("frameInfo").textContent = `Frame ${slot + 1}/8 (+${c.relative_times_sec[slot].toFixed(2)}s)`;
+  renderGridHighlights();
+}
+
+function stopPlay() {
+  if (playTimer) { clearTimeout(playTimer); playTimer = null; }
+  document.getElementById("playBtn").textContent = "Play";
+}
+
+function stepPlay() {
+  const c = meta.cases[idx];
+  const next = (slot + 1) % 8;
+  const curT = c.relative_times_sec[slot];
+  const nextT = c.relative_times_sec[next];
+  const delayMs = next > slot ? Math.max(120, Math.min(1500, (nextT - curT) * 1000)) : 700;
+  playTimer = setTimeout(() => { showFrame(next); if (playTimer) stepPlay(); }, delayMs);
+}
+
+async function loadCase(i) {
+  stopPlay();
+  idx = ((i % meta.cases.length) + meta.cases.length) % meta.cases.length;
+  const c = meta.cases[idx];
+  document.getElementById("casePill").textContent = c.case_id;
+  document.getElementById("progress").textContent = `Case ${idx + 1} / ${meta.cases.length}`;
+  document.getElementById("msg").textContent = "";
+  const grid = document.getElementById("grid");
+  grid.innerHTML = "";
+  c.frame_urls.forEach((url, k) => {
+    const t = document.createElement("div");
+    t.className = "tile";
+    t.innerHTML = `<img src="${url}" alt="Frame ${k+1}"><span class="badge">F${k+1} +${c.relative_times_sec[k].toFixed(2)}s</span>`;
+    t.onclick = () => { stopPlay(); showFrame(k); };
+    grid.appendChild(t);
+  });
+  showFrame(0);
+  const res = await fetch(`/api/review/${c.case_id}`);
+  const rec = await res.json();
+  applyRecord(rec);
+}
+
+async function postReview(url) {
+  const rec = getFormRecord();
+  if (url === "/api/save") rec.review_status = "draft";
+  const res = await fetch(url, { method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(rec) });
+  const data = await res.json();
+  const m = document.getElementById("msg");
+  if (data.ok) {
+    m.className = "msg ok";
+    m.textContent = url === "/api/save" ? "Draft saved." : `Submitted (${data.snapshot}).`;
+    document.getElementById("statusPill").textContent = data.record.review_status;
+  } else {
+    m.className = "msg err";
+    m.textContent = `Error: ${data.error}`;
+  }
+}
+
+document.getElementById("prevFrame").onclick = () => { stopPlay(); showFrame(slot - 1); };
+document.getElementById("nextFrame").onclick = () => { stopPlay(); showFrame(slot + 1); };
+document.getElementById("playBtn").onclick = () => {
+  if (playTimer) stopPlay();
+  else { document.getElementById("playBtn").textContent = "Pause"; stepPlay(); }
+};
+document.getElementById("prevCase").onclick = () => loadCase(idx - 1);
+document.getElementById("nextCase").onclick = () => loadCase(idx + 1);
+document.getElementById("saveBtn").onclick = () => postReview("/api/save");
+document.getElementById("submitBtn").onclick = () => postReview("/api/submit");
+
+initForm();
+fetch("/api/meta").then(r => r.json()).then(m => {
+  meta = m;
+  document.getElementById("title").textContent = `Blind Review — Reviewer ${m.reviewer} (${m.panel})`;
+  document.getElementById("claimText").textContent = m.claim;
+  if (m.cases.length > 0) loadCase(0);
+});
+</script>
+</body>
+</html>

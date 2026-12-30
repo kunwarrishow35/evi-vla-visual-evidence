@@ -1,0 +1,44 @@
+{
+  "policy_version": "v2",
+  "seed": 42,
+  "description": "Conservative group-aware SynWTS research splits v2 keeping entire YYYYMMDD_HHMMSS_normal prefixes and staged date+code families intact within official train, while preserving official validation as LOCKED_VALIDATION with keyed read-only reporting masks.",
+  "normal_prefix_placement": {
+    "FIT": [
+      "20231013_105827_normal",
+      "20231013_112853_normal",
+      "20231013_114328_normal"
+    ],
+    "DEVELOPMENT": [
+      "20231013_101813_normal",
+      "20231013_104036_normal"
+    ],
+    "CALIBRATION": [
+      "20231013_101824_normal",
+      "20231013_101845_normal"
+    ]
+  },
+  "targets": {
+    "FIT": { "staged": 74, "normal_trimmed": 46, "total": 120 },
+    "DEVELOPMENT": { "staged": 14, "normal_trimmed": 10, "total": 24 },
+    "CALIBRATION": { "staged": 9, "normal_trimmed": 14, "total": 23 }
+  },
+  "mandatory_regression_pairs": [
+    [
+      "train/20230929_46_SN38_T1",
+      "train/20230929_46_SN38_T2"
+    ]
+  ],
+  "visual_similarity_gates": {
+    "cosine_sim_min": 0.992,
+    "max_dhash_hamming": 6,
+    "max_phash_hamming": 6,
+    "ssim_confirm_min": 0.92,
+    "strong_sequence_min_frames": 4
+  },
+  "constraints": {
+    "min_normal_prefixes_fit": 3,
+    "exact_normal_prefixes_dev": 2,
+    "exact_normal_prefixes_cal": 2,
+    "dev_min_distinct_nonoverlapping_windows_per_scenario": 2
+  }
+}
