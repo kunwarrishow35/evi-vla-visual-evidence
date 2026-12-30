@@ -1,0 +1,31 @@
+{
+  "policy_version": "v1",
+  "active_split_version": "v2.1",
+  "allowed_role": "DEVELOPMENT",
+  "primary_hypothesis_id": "pedestrian_vehicle_conflict",
+  "verification_prompt_version": "verification_prompt_v1",
+  "intended_models": [
+    "Qwen2.5-VL-3B-Instruct",
+    "Qwen3-VL-4B-Instruct"
+  ],
+  "answer_mapping": {
+    "A": "supports",
+    "B": "contradicts",
+    "C": "not_visible"
+  },
+  "controls": {
+    "native_vqa_question_only": true,
+    "native_vqa_8frames": true,
+    "verification_text_only_singleton_per_model": true,
+    "verification_phase8": true,
+    "verification_context4s8": true,
+    "optional_future_controls": [
+      "single_middle_frame",
+      "temporal_order_shuffle",
+      "matched_donor_swap"
+    ]
+  },
+  "calibration_partition": "CALIBRATION",
+  "tokenizer_verification_status": "DEFERRED_UNTIL_MODEL_LOADED_ON_COLAB",
+  "evidence_schema_status": "PROVISIONAL_LOCAL_ADAPTER"
+}

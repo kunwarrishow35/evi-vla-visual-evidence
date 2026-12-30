@@ -1,0 +1,48 @@
+{
+  "policy_version": "v1",
+  "active_split_version": "v2.1",
+  "seed": 42,
+  "allowed_roles": ["FIT", "DEVELOPMENT"],
+  "sealed_roles": ["CALIBRATION", "LOCKED_VALIDATION"],
+  "require_extraction_status": "EXTRACTED",
+  "expected_frames_per_window": 8,
+  "stance_claim": "This camera shows a pedestrian and vehicle in conflict during the supplied interval.",
+  "stance_prompt": "Watch this single camera in time order. Is there a visible pedestrian-vehicle conflict in this interval? Choose A for clear conflict, B for a clear view showing no conflict, or C if the interaction cannot be judged from this view. Return only the letter.",
+  "probe_prompts": {
+    "pedestrian_presence": "Watch this single camera in time order. Is at least one pedestrian visible in this interval? Answer yes, no, or unclear.",
+    "vehicle_or_ego_context": "Watch this single camera in time order. Is a vehicle (or the ego vehicle road view) visible in this interval? Answer yes, no, or unclear.",
+    "converging_paths": "Watch this single camera in time order. Are a pedestrian and vehicle on converging paths in this interval? Answer yes, no, or unclear."
+  },
+  "ready_visual_templates_vehicle_view": [
+    "What is vehicle's field of view?",
+    "What is relative distance of vehicle from pedestrian?",
+    "What is the position of the vehicle relative to the pedestrian?",
+    "What is the action taken by vehicle?"
+  ],
+  "ready_visual_templates_single_overhead": [
+    "What is the orientation of the pedestrian's body?",
+    "What is relative distance of pedestrian from vehicle?",
+    "What is the position of the pedestrian relative to the vehicle?",
+    "What is the pedestrian's action?",
+    "What is the pedestrian's direction of travel?",
+    "What is pedestrian's speed?",
+    "What is the fine-grained action taken by the pedestrian?"
+  ],
+  "nonvisual_event_phase_templates": [
+    "What is the pedestrian's awareness regarding vehicle?",
+    "What is the pedestrian's visual status?",
+    "What is the pedestrian's line of sight?"
+  ],
+  "nonvisual_environment_templates": [
+    "What is the age group of the pedestrian?",
+    "What is the height of the pedestrian?",
+    "What is the height of obstacle in the scene?",
+    "What is the width of obstacle in the scene?",
+    "Is the pedestrian wearing glasses?",
+    "Is the pedestrian holding a waling cane?"
+  ],
+  "diagnostics": {
+    "native_dev12_target": 12,
+    "stance_dev12_target": 12
+  }
+}
