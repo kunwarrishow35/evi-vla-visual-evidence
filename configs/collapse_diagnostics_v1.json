@@ -1,0 +1,153 @@
+{
+  "config_version": "collapse_diagnostics_v1",
+  "stage": "3C",
+  "model_id": "Qwen/Qwen2.5-VL-3B-Instruct",
+  "model_revision": "66285546d2b821cf421d4f5eb2576359d3770cd3",
+  "transformers_pin": "4.57.1",
+  "dtype": "float16",
+  "attn_implementation": "sdpa",
+  "nominal_fps": 2.0,
+  "seed": 42,
+  "expected_inference_zip_sha256": "14e5045e35fa9778ea97ff2700c5c75f2da3a7ad6e796470ecda9fcb14471af7",
+  "expected_baseline_predictions_sha256": "bda5018a0f6fd80c191c349b7c6a3515a99d7ca9adffedfd2d85ca11bf709338",
+  "drive_paths": {
+    "drive_root": "/content/drive/MyDrive/EVI-VLA",
+    "inference_zip": "/content/drive/MyDrive/EVI-VLA/01_Datasets/DEV_v1/EVI_VLA_DEV_Inference_v1.zip",
+    "sums": "/content/drive/MyDrive/EVI-VLA/01_Datasets/DEV_v1/SHA256SUMS.txt",
+    "baseline_run_dir": "/content/drive/MyDrive/EVI-VLA/05_Experiments/01_Qwen25_VL_3B_ZeroShot_DEV_v1/run_001",
+    "baseline_predictions": "/content/drive/MyDrive/EVI-VLA/05_Experiments/01_Qwen25_VL_3B_ZeroShot_DEV_v1/run_001/predictions.jsonl",
+    "diagnostic_result_root": "/content/drive/MyDrive/EVI-VLA/05_Experiments/02_Qwen25_VL_3B_Collapse_Diagnostics_DEV_v1",
+    "notebook_dir": "/content/drive/MyDrive/EVI-VLA/03_Notebooks",
+    "colab_work_dir": "/content/evi_vla/collapse_diagnostics_dev_v1"
+  },
+  "call_budget": {
+    "D0_baseline_analysis": 0,
+    "D1_reproduction": 4,
+    "D2_answer_rotation": 24,
+    "D3_prompt_sensitivity": 24,
+    "D4_visual_grounding": 48,
+    "D5_donor_reuse": 0,
+    "D5_repeated_frame": 12,
+    "D6_shuffled_motion": 12,
+    "total_max_new_calls": 124
+  },
+  "controls": {
+    "repeated_frame_zero_based_index": 3,
+    "shuffle_seed": 42,
+    "donor_match_by_view_type": true
+  },
+  "predefined_margin_bins": {
+    "barely_wins_max_prob_margin": 0.2,
+    "moderate_max_prob_margin": 0.5,
+    "barely_wins_max_logit_margin": 0.5,
+    "dominant_min_prob": 0.7,
+    "note": "Predefined descriptive diagnostic bins only \u2014 NOT production thresholds."
+  },
+  "reproduction_tolerances_fp16": {
+    "small_logit_abs_diff": 0.05,
+    "material_logit_abs_diff": 0.25,
+    "small_prob_abs_diff": 0.01,
+    "material_prob_abs_diff": 0.05,
+    "require_exact_predicted_letter": true,
+    "require_exact_token_counts": true,
+    "require_exact_video_grid": true
+  },
+  "opaque_pair_metadata_answer_free": [
+    {
+      "pair_id": "pr_0471eaedea406b7d",
+      "sample_id_phase8": "vp8_e8ef7ba7e384a25f",
+      "sample_id_context4s8": "vc4_45d392b05a1dcd20",
+      "view_type": "vehicle_view",
+      "relation_to_phase": "expanded",
+      "boundary_shifted": true
+    },
+    {
+      "pair_id": "pr_124508ffda7c9d99",
+      "sample_id_phase8": "vp8_38fac43969514a66",
+      "sample_id_context4s8": "vc4_4099d1f2ff5468c6",
+      "view_type": "overhead_view",
+      "relation_to_phase": "expanded",
+      "boundary_shifted": false
+    },
+    {
+      "pair_id": "pr_1e5267854671d81a",
+      "sample_id_phase8": "vp8_87d0ba4246cbdfef",
+      "sample_id_context4s8": "vc4_c4ee2f70ce4d4114",
+      "view_type": "vehicle_view",
+      "relation_to_phase": "expanded",
+      "boundary_shifted": true
+    },
+    {
+      "pair_id": "pr_2441ff837c75ee51",
+      "sample_id_phase8": "vp8_403b075f09428430",
+      "sample_id_context4s8": "vc4_685d69db6f5627a2",
+      "view_type": "vehicle_view",
+      "relation_to_phase": "shortened",
+      "boundary_shifted": false
+    },
+    {
+      "pair_id": "pr_3f4cfc73f40a7617",
+      "sample_id_phase8": "vp8_c1e270401567981b",
+      "sample_id_context4s8": "vc4_f9f1d30b8e324801",
+      "view_type": "overhead_view",
+      "relation_to_phase": "expanded",
+      "boundary_shifted": true
+    },
+    {
+      "pair_id": "pr_50096780fb8400b5",
+      "sample_id_phase8": "vp8_6c00b5dcdf6b07fa",
+      "sample_id_context4s8": "vc4_30c7d1bb87b2dea2",
+      "view_type": "vehicle_view",
+      "relation_to_phase": "shortened",
+      "boundary_shifted": false
+    },
+    {
+      "pair_id": "pr_66535676152acb0a",
+      "sample_id_phase8": "vp8_b7844a568a824943",
+      "sample_id_context4s8": "vc4_8e86ff21aa17fd7b",
+      "view_type": "overhead_view",
+      "relation_to_phase": "expanded",
+      "boundary_shifted": false
+    },
+    {
+      "pair_id": "pr_6789d2cd1b740cc8",
+      "sample_id_phase8": "vp8_4fe5b95f2b458308",
+      "sample_id_context4s8": "vc4_4074ea3f5720c649",
+      "view_type": "overhead_view",
+      "relation_to_phase": "expanded",
+      "boundary_shifted": true
+    },
+    {
+      "pair_id": "pr_7505195b351c2207",
+      "sample_id_phase8": "vp8_81efa31d4392e74d",
+      "sample_id_context4s8": "vc4_c9c23bc597a36507",
+      "view_type": "vehicle_view",
+      "relation_to_phase": "expanded",
+      "boundary_shifted": false
+    },
+    {
+      "pair_id": "pr_808a8f6b08788b26",
+      "sample_id_phase8": "vp8_e9f6b22f304014cd",
+      "sample_id_context4s8": "vc4_c917d5fe85c950d1",
+      "view_type": "overhead_view",
+      "relation_to_phase": "expanded",
+      "boundary_shifted": false
+    },
+    {
+      "pair_id": "pr_8ba3ee7cfcc4d236",
+      "sample_id_phase8": "vp8_07a7dfc3ccf45e28",
+      "sample_id_context4s8": "vc4_30b1e88ab9817e64",
+      "view_type": "overhead_view",
+      "relation_to_phase": "shortened",
+      "boundary_shifted": false
+    },
+    {
+      "pair_id": "pr_a2bfcf06368097c4",
+      "sample_id_phase8": "vp8_2f80cf5164ff6e2e",
+      "sample_id_context4s8": "vc4_6ebf7275b32b5808",
+      "view_type": "vehicle_view",
+      "relation_to_phase": "expanded",
+      "boundary_shifted": false
+    }
+  ]
+}
