@@ -520,12 +520,25 @@ class TestStage3CCollapseDiagnostics(unittest.TestCase):
         self.assertEqual(nb["nbformat"], 4)
         code_cells = [c for c in nb["cells"] if c["cell_type"] == "code"]
         self.assertEqual(len(code_cells), 10)
+        # Saved research notebook may retain legitimate Colab execution outputs; compile & inspect all cells
         for c in code_cells:
-            self.assertIsNone(c["execution_count"])
-            self.assertEqual(c["outputs"], [])
             src = "".join(c["source"])
             ast.parse(src)
             compile(src, f"cell_{c['id']}", "exec")
+
+        # Freshly generated Notebook 03 must ALWAYS be clean & unexecuted with RUN_REMAINING = False
+        import importlib.util as _ilu
+        _spec = _ilu.spec_from_file_location("_build_nb03_chk", REPO_ROOT / "scripts" / "build_diagnostic_notebook.py")
+        assert _spec is not None and _spec.loader is not None
+        _mod = _ilu.module_from_spec(_spec)
+        _spec.loader.exec_module(_mod)
+        fresh_nb = _mod.build_notebook_dict()
+        fresh_code_cells = [c for c in fresh_nb["cells"] if c["cell_type"] == "code"]
+        self.assertEqual(len(fresh_code_cells), 10)
+        for c in fresh_code_cells:
+            self.assertIsNone(c["execution_count"])
+            self.assertEqual(c["outputs"], [])
+        self.assertIn("RUN_REMAINING = False", "".join(fresh_code_cells[6]["source"]))
 
         all_code = "\n".join("".join(c["source"]) for c in code_cells)
         # Inspect cell logic excluding embedded JSON string payloads (EMBEDDED_ZS/DIAG/CONFIG)
@@ -548,7 +561,6 @@ class TestStage3CCollapseDiagnostics(unittest.TestCase):
         self.assertNotIn('"scenario_key":', all_code)
         self.assertNotIn("02_Private_Evaluation", all_code)
         self.assertNotIn("score_frozen_run", all_code)
-        self.assertIn("RUN_REMAINING = False", "".join(code_cells[6]["source"]))
         for marker in ("DIAGNOSTIC_INPUTS_OK", "BASELINE_ANALYSIS_OK", "REPRODUCTION_CHECK_OK", "DIAGNOSTIC_INFERENCE_124_OK", "COLLAPSE_DIAGNOSTICS_COMPLETE"):
             self.assertIn(marker, all_code)
 
@@ -570,6 +582,8 @@ class TestStage3CCollapseDiagnostics(unittest.TestCase):
             work_dir = tdp / "work"
 
             saved_mods = {k: sys.modules.get(k) for k in ("torch", "transformers", "huggingface_hub")}
+            saved_evi = {k: v for k, v in sys.modules.items() if k == "evi_vla" or k.startswith("evi_vla.")}
+            saved_path = list(sys.path)
             sys.modules["torch"] = types.SimpleNamespace(
                 __version__="2.6.0+test", float16=np.float16, version=types.SimpleNamespace(cuda="12.4"),
                 cuda=types.SimpleNamespace(
@@ -597,20 +611,20 @@ class TestStage3CCollapseDiagnostics(unittest.TestCase):
                 ns: dict[str, Any] = {}
                 buf1 = io.StringIO()
                 with contextlib.redirect_stdout(buf1):
-                    c1 = "".join(code_cells[0]["source"]).replace(
+                    c1 = "".join(fresh_code_cells[0]["source"]).replace(
                         'Path("/content/drive/MyDrive/EVI-VLA")', f"Path({str(fake_drive)!r})"
                     ).replace(
                         'Path("/content/evi_vla/collapse_diagnostics_dev_v1")', f"Path({str(work_dir)!r})"
                     )
                     exec(c1, ns)
-                    c2 = "".join(code_cells[1]["source"]).replace(
+                    c2 = "".join(fresh_code_cells[1]["source"]).replace(
                         'PINNED_BASELINE_PREDICTIONS_SHA256 = "bda5018a0f6fd80c191c349b7c6a3515a99d7ca9adffedfd2d85ca11bf709338"',
                         f'PINNED_BASELINE_PREDICTIONS_SHA256 = "{self.base_sha}"',
                     )
                     ns["PINNED_BASELINE_PREDICTIONS_SHA256"] = self.base_sha
                     exec(c2, ns)
                     for idx in range(2, 10):
-                        exec("".join(code_cells[idx]["source"]), ns)
+                        exec("".join(fresh_code_cells[idx]["source"]), ns)
                 out1 = buf1.getvalue()
                 for m in ("DIAGNOSTIC_INPUTS_OK", "BASELINE_ANALYSIS_OK", "REPRODUCTION_CHECK_OK"):
                     self.assertIn(m, out1)
@@ -631,6 +645,11 @@ class TestStage3CCollapseDiagnostics(unittest.TestCase):
                 self.assertEqual(len(ns["COMPLETED"]), 124)
             finally:
                 imd.version = orig_ver
+                sys.path[:] = saved_path
+                for k in list(sys.modules.keys()):
+                    if k == "evi_vla" or k.startswith("evi_vla."):
+                        sys.modules.pop(k, None)
+                sys.modules.update(saved_evi)
                 for k, v in saved_mods.items():
                     if v is None:
                         sys.modules.pop(k, None)

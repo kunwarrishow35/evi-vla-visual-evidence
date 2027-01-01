@@ -1,0 +1,42 @@
+{
+  "config_version": "temporal_optimization_v1",
+  "stage": "3E",
+  "active_split_version": "v2.1",
+  "allowed_role": "DEVELOPMENT",
+  "source_stage3d_run": "outputs/stage3d_model_selection/run_001",
+  "seed": 42,
+  "jpeg_quality": 95,
+  "primary_model_plan": {
+    "model_id": "Qwen/Qwen2.5-VL-3B-Instruct",
+    "model_revision": "66285546d2b821cf421d4f5eb2576359d3770cd3",
+    "dtype": "float16",
+    "attn_implementation": "sdpa",
+    "primary_prompt": "P1_concise",
+    "reference_prompt": "V0_original",
+    "expected_calls_per_config": 24,
+    "expected_total_logical_calls": 120
+  },
+  "configurations": {
+    "T1": {"name": "CONTEXT_4S_8_LOW", "interval_mode": "stage3d_context_4s", "num_frames": 8, "resolution": [448, 252], "est_visual_tokens": 576},
+    "T2": {"name": "CONTEXT_4S_16_LOW", "interval_mode": "stage3d_context_4s", "num_frames": 16, "resolution": [448, 252], "est_visual_tokens": 1152},
+    "T3": {"name": "FULL_VIDEO_16_LOW", "interval_mode": "full_verified_video", "num_frames": 16, "resolution": [448, 252], "est_visual_tokens": 1152},
+    "T4": {"name": "TRIGGER_CONTEXT_6S_16_LOW", "interval_mode": "trigger_proxy_6s_4pre_2post", "num_frames": 16, "resolution": [448, 252], "est_visual_tokens": 1152, "pre_trigger_sec": 4.0, "post_trigger_sec": 2.0},
+    "T5": {"name": "CONTEXT_4S_8_HIGH", "interval_mode": "stage3d_context_4s", "num_frames": 8, "resolution": [896, 504], "est_visual_tokens": 2304}
+  },
+  "decode_backend": {
+    "selected": "software_ffmpeg",
+    "reason": "Measured RTX 4050 NVDEC (-hwaccel cuda) was slower on sparse selection (0.950s vs 0.596s) and diverged in RGB conversion (max_abs_diff=21, mean_abs_diff=0.8618) vs software reference."
+  },
+  "drive_paths": {
+    "drive_root": "/content/drive/MyDrive/EVI-VLA",
+    "inference_pack_dir": "/content/drive/MyDrive/EVI-VLA/01_Datasets/TEMPORAL_DEV_v1",
+    "private_eval_dir": "/content/drive/MyDrive/EVI-VLA/02_Private_Evaluation/TEMPORAL_DEV_v1",
+    "notebook_path": "/content/drive/MyDrive/EVI-VLA/03_Notebooks/04_evi_vla_temporal_optimization.ipynb",
+    "results_dir": "/content/drive/MyDrive/EVI-VLA/05_Experiments/03_Qwen25_VL_3B_Temporal_DEV_v1/run_001"
+  },
+  "release_filenames": {
+    "inference_zip": "EVI_VLA_TEMPORAL_DEV_v1.zip",
+    "private_zip": "EVI_VLA_TEMPORAL_PRIVATE_v1.zip",
+    "sums": "SHA256SUMS.txt"
+  }
+}

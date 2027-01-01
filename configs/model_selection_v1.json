@@ -1,0 +1,45 @@
+{
+  "config_version": "model_selection_v1",
+  "stage": "3D",
+  "active_split_version": "v2.1",
+  "allowed_role": "DEVELOPMENT",
+  "seed": 42,
+  "num_frames": 8,
+  "resolutions": {
+    "LOW": [448, 252],
+    "HIGH": [896, 504]
+  },
+  "jpeg_quality": 95,
+  "targets": {
+    "track_a_native_vqa": 48,
+    "track_b_verification": 24,
+    "track_b_overhead": 12,
+    "track_b_vehicle": 12,
+    "track_b_exploratory_exposed": 12,
+    "track_b_fresh_unexposed": 12
+  },
+  "experiment_matrix": [
+    {"id": "M1", "model_id": "Qwen/Qwen2.5-VL-3B-Instruct", "resolution": "LOW", "size": [448, 252], "num_frames": 8},
+    {"id": "M2", "model_id": "Qwen/Qwen2.5-VL-3B-Instruct", "resolution": "HIGH", "size": [896, 504], "num_frames": 8},
+    {"id": "M3", "model_id": "Qwen/Qwen3-VL-4B-Instruct", "resolution": "LOW", "size": [448, 252], "num_frames": 8},
+    {"id": "M4", "model_id": "Qwen/Qwen3-VL-4B-Instruct", "resolution": "HIGH", "size": [896, 504], "num_frames": 8}
+  ],
+  "verification_prompts": ["V0_original", "P1_concise"],
+  "answer_mapping": {
+    "A": "supports",
+    "B": "contradicts",
+    "C": "not_visible"
+  },
+  "drive_paths": {
+    "drive_root": "/content/drive/MyDrive/EVI-VLA",
+    "inference_pack_dir": "/content/drive/MyDrive/EVI-VLA/01_Datasets/MODEL_SELECTION_DEV_v1",
+    "private_eval_dir": "/content/drive/MyDrive/EVI-VLA/02_Private_Evaluation/MODEL_SELECTION_DEV_v1",
+    "notebook_dir": "/content/drive/MyDrive/EVI-VLA/03_Notebooks",
+    "results_dir": "/content/drive/MyDrive/EVI-VLA/05_Experiments/03_Model_Selection_DEV_v1"
+  },
+  "release_filenames": {
+    "inference_zip": "EVI_VLA_MODEL_SELECTION_DEV_v1.zip",
+    "private_zip": "EVI_VLA_MODEL_SELECTION_PRIVATE_v1.zip",
+    "sums": "SHA256SUMS.txt"
+  }
+}
